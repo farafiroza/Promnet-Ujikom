@@ -70,7 +70,6 @@
 
             <h1 class="mb-4">Halaman Kategori Buku</h1>
 
-            <!-- TOMBOL, PAGINATION, SEARCH -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <!-- Tombol Tambah -->
                 <a href="tambah_kategori.php" class="mb-2">

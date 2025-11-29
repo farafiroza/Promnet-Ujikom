@@ -68,8 +68,8 @@
             <div class="col-md-6">
                 <div class="card shadow-sm">
                     <div class="card-body">
-                        <!-- IMPORTANT: Tambahkan enctype untuk upload file -->
-                        <form action="" method="POST" enctype="multipart/form-data">
+
+                            <form action="" method="POST" enctype="multipart/form-data">
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Nama Kategori <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" name="nama_kategori" placeholder="Masukkan nama kategori" required autocomplete="off">
