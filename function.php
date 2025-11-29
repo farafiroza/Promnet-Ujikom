@@ -21,9 +21,6 @@ function query($query) {
     return $rows;
 }
 
-// ==========================================
-// FUNGSI USER (REGISTER & LOGIN)
-// ==========================================
 
 // fungsi untuk register
 function register($data){
@@ -78,9 +75,6 @@ function login($data){
     }
 }
 
-// ==========================================
-// FUNGSI KATEGORI (CRUD)
-// ==========================================
 
 // fungsi upload gambar kategori
 function upload_gambar_kategori($id_kategori, $nama_kategori)
@@ -135,7 +129,7 @@ function tambah_kategori($data)
 
     $nama_kategori = htmlspecialchars($data['nama_kategori']);
     
-    // Dapatkan id kategori yang akan dibuat (MAX ID + 1)
+    // Dapatkan id kategori yang akan dibuat
     $result = mysqli_query($conn, "SELECT MAX(id_kategori) as max_id FROM kategori");
     $row = mysqli_fetch_assoc($result);
     $id_kategori_baru = $row['max_id'] + 1;
@@ -202,9 +196,6 @@ function search_kategori($keyword)
     return query($query);
 }
 
-// ==========================================
-// FUNGSI BUKU (CRUD)
-// ==========================================
 
 // fungsi upload gambar buku
 function upload_gambar_buku($id_buku, $judul)
@@ -243,7 +234,6 @@ function upload_gambar_buku($id_buku, $judul)
     }
 
     // generate nama gambar baru
-    // Perbaikan: $judul_buku -> $judul (sesuai parameter function)
     $namaFileBaru = $id_buku . "_" . $judul;
     $namaFileBaru .= '.';
     $namaFileBaru .= $ekstensiGambar;
@@ -258,7 +248,7 @@ function tambah_buku($data)
 {
     global $conn;
 
-    // Ambil data dari form - nama input di form adalah 'penulis'
+    // Ambil data dari database
     $judul = htmlspecialchars($data['judul']);
     $penulis = htmlspecialchars($data['penulis']); // SESUAIKAN: penulis bukan pengarang
     $penerbit = htmlspecialchars($data['penerbit']);
@@ -277,7 +267,6 @@ function tambah_buku($data)
         return false;
     }
 
-    // Query sesuai dengan kolom database (penulis)
     $query = "INSERT INTO buku (judul, penulis, penerbit, tahun_terbit, id_kategori, stok, gambar)
               VALUES ('$judul', '$penulis', '$penerbit', '$tahun_terbit', '$id_kategori', '$stok', '$gambar')";
     
@@ -322,7 +311,6 @@ function ubah_buku($data)
         }
     }
 
-    // Query UPDATE sesuai dengan kolom database (penulis)
     $query = "UPDATE buku SET 
               judul = '$judul', 
               penulis = '$penulis', 
@@ -342,7 +330,6 @@ function search_buku($keyword)
 {
     global $conn;
 
-    // Perbaikan query SQL yang berantakan
     $query = "SELECT buku.*, kategori.nama_kategori
               FROM buku 
               JOIN kategori ON buku.id_kategori = kategori.id_kategori

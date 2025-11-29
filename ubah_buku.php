@@ -48,7 +48,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ubah Data Buku - SIMBS</title>
+    <title>Ubah Data Buku SIMBS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 </head>
@@ -85,8 +85,8 @@
             <div class="col-md-8">
                 <div class="card shadow-sm">
                     <div class="card-body">
-                        <!-- IMPORTANT: enctype untuk upload file -->
-                        <form action="" method="POST" enctype="multipart/form-data">
+
+                            <form action="" method="POST" enctype="multipart/form-data">
                             
                             <!-- Input hidden untuk menyimpan id dan gambar lama -->
                             <input type="hidden" name="id_buku" value="<?= $buku['id_buku'] ?>">
@@ -148,7 +148,7 @@
                                 </div>
                             </div>
 
-                            <!-- Upload Gambar Baru (Optional) -->
+                            <!-- Pilihan untuk uploud gambar baru-->
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Ubah Gambar Cover <span class="text-muted">(Opsional)</span></label>
                                 <input type="file" class="form-control" name="gambar" accept="image/*">

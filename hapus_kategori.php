@@ -1,6 +1,6 @@
 <?php
     session_start();
-    // PERBAIKAN: session check yang benar
+
     if(!isset($_SESSION["login"])) {
         header("Location: login.php");
         exit;
@@ -11,7 +11,6 @@
     // Ambil id dari URL
     $id = $_GET['id'];
 
-    // PERBAIKAN: panggil function hapus_kategori (bukan hapus_data)
     if(hapus_kategori($id) > 0){
         echo "
             <script>

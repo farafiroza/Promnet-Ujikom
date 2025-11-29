@@ -1,6 +1,6 @@
 <?php
     session_start();
-    // PERBAIKAN: session check yang benar
+
     if(!isset($_SESSION["login"])) {
         header("Location: login.php");
         exit;
@@ -14,15 +14,12 @@
         exit;
     }
 
-    // PERBAIKAN: ambil id dari URL dengan benar
     $id = $_GET['id'];
 
-    // PERBAIKAN: query yang benar untuk mengambil data kategori
     $kategori = query("SELECT * FROM kategori WHERE id_kategori = $id")[0];
 
     // ketika tombol submit diklik
     if(isset($_POST['tombol_submit'])){
-        // PERBAIKAN: panggil function ubah_kategori (bukan ubah_data)
         if(ubah_kategori($_POST) > 0){
             echo "
                 <script>
@@ -51,7 +48,7 @@
 </head>
 <body>
 
-    <!-- NAVBAR SECTION START - WARNA HIJAU SUCCESS -->
+    <!-- NAVBAR SECTION START-->
     <nav class="navbar navbar-expand-lg navbar-light bg-success">
         <div class="container">
             <a class="navbar-brand text-white" href="buku.php">SIMBS</a>
@@ -82,9 +79,8 @@
             <div class="col-md-6">
                 <div class="card shadow-sm">
                     <div class="card-body">
-                        <!-- IMPORTANT: Tambahkan enctype untuk upload file -->
-                        <form action="" method="POST" enctype="multipart/form-data">
-                            <!-- Input hidden untuk menyimpan id_kategori dan gambar lama -->
+
+                            <form action="" method="POST" enctype="multipart/form-data">
                             <input type="hidden" name="id_kategori" value="<?= $kategori['id_kategori'] ?>">
                             <input type="hidden" name="gambar_lama" value="<?= $kategori['gambar'] ?>">
                             
@@ -93,7 +89,6 @@
                                 <input type="text" class="form-control" name="nama_kategori" value="<?= $kategori['nama_kategori'] ?>" required autocomplete="off">
                             </div>
                             
-                            <!-- Preview Gambar Lama (jika ada) -->
                             <?php if(!empty($kategori['gambar'])): ?>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Gambar Saat Ini</label>
